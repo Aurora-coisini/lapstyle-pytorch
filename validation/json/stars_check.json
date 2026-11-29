@@ -1,0 +1,13 @@
+{
+  "checked_tensor_count": 86,
+  "per_group": {
+    "net_enc": 28,
+    "net_dec": 20,
+    "net_rev": 12,
+    "net_rev_2": 12,
+    "netD": 14
+  },
+  "ignored_source_tensors": [],
+  "exact_tensor_equality": true,
+  "passed": true
+}

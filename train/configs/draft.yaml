@@ -1,0 +1,24 @@
+stage: draft
+vgg_weights: weights/converted/vgg_normalised.pt
+dataset:
+  content_root: data/coco/train2017
+  style_root: examples/style/stars.png
+  load_size: 136
+  crop_size: 128
+run:
+  total_iters: 30000
+  batch_size: 5
+  num_workers: 16
+  snapshot_interval: 5000
+  log_interval: 10
+  output_dir: results/training/runs/stars_draft128
+model:
+  content_weight: 1.0
+  style_weight: 3.0
+lr_scheduler:
+  learning_rate: 0.0001
+  lr_decay: 0.00005
+optimizer:
+  optimG:
+    beta1: 0.9
+    beta2: 0.999

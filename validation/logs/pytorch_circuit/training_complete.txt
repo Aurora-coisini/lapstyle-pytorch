@@ -1,0 +1,5 @@
+CIRCUIT_TRAINING_COMPLETE
+elapsed_seconds=8081
+draft_weight=/root/autodl-tmp/LapStyle-PyTorch/weights/trained/circuit/draft128/iter_30000_weight.pt
+revision256_weight=/root/autodl-tmp/LapStyle-PyTorch/weights/trained/circuit/revision256/iter_30000_weight.pt
+revision512_weight=/root/autodl-tmp/LapStyle-PyTorch/weights/trained/circuit/revision512/iter_30000_weight.pt

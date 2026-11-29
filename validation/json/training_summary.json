@@ -1,0 +1,58 @@
+{
+  "draft128": {
+    "records": 3001,
+    "first_iteration": 1,
+    "last_iteration": 30000,
+    "final_metrics": {
+      "iteration": 30000,
+      "total_iterations": 30000,
+      "Iter": 30000.0,
+      "lr": 0.00004,
+      "loss_c": 3.4987,
+      "loss_s": 0.4594,
+      "l_identity1": 0.0011,
+      "l_identity2": 0.1361,
+      "loss_style_remd": 0.4136,
+      "loss_content_relt": 0.1987,
+      "loss": 12.3845
+    }
+  },
+  "revision256": {
+    "records": 3001,
+    "first_iteration": 1,
+    "last_iteration": 30000,
+    "final_metrics": {
+      "iteration": 30000,
+      "total_iterations": 30000,
+      "Iter": 30000.0,
+      "lr": 0.00004,
+      "loss_c": 7.4131,
+      "loss_s": 0.7275,
+      "loss_style_remd": 0.3167,
+      "loss_content_relt": 0.4022,
+      "loss_gan_G": 1.8285,
+      "D_fake_loss": 0.3957,
+      "D_real_loss": 0.2963,
+      "loss": 21.0263
+    }
+  },
+  "revision512": {
+    "records": 3001,
+    "first_iteration": 1,
+    "last_iteration": 30000,
+    "final_metrics": {
+      "iteration": 30000,
+      "total_iterations": 30000,
+      "Iter": 30000.0,
+      "lr": 0.00004,
+      "loss_c": 8.1947,
+      "loss_s": 0.3622,
+      "loss_style_remd": 0.1365,
+      "loss_content_relt": 0.2375,
+      "loss_gan_G": 1.0745,
+      "D_fake_loss": 0.6236,
+      "D_real_loss": 0.4966,
+      "loss": 15.5211
+    }
+  }
+}
