@@ -10,6 +10,11 @@
   <img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-2F855A">
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> |
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 This repository reconstructs the LapStyle model from the CVPR 2021 paper
 **[Drafting and Revision: Laplacian Pyramid Network for Fast High-Quality
 Artistic Style Transfer](https://openaccess.thecvf.com/content/CVPR2021/html/Lin_Drafting_and_Revision_Laplacian_Pyramid_Network_for_Fast_High-Quality_Artistic_CVPR_2021_paper.html)**
@@ -196,6 +201,17 @@ lapstyle-pytorch/
 - [Reproducibility](docs/REPRODUCIBILITY.md)
 - [Model card](docs/MODEL_CARD.md)
 
+## Limitations and Future Work
+
+- This is a fixed-style-per-model implementation.
+- The public `v0.1.0` release focuses on the original 128 -> 256 -> 512
+  Laplacian pyramid pipeline.
+- A native 768 Revision extension and CNN/Transformer architecture studies are
+  future work and are not part of the `v0.1.0` weights.
+- PaddlePaddle and PyTorch results are numerically close, but not guaranteed to
+  be bitwise identical because of framework kernels and floating-point order.
+- Docker or automatic COCO download scripts are not included.
+
 ## Citation and Attribution
 
 If you use this repository, please cite:
@@ -218,9 +234,3 @@ natively with this PyTorch implementation.
 ## License
 
 Apache License 2.0. See [`LICENSE`](LICENSE).
-
-## 中文简介
-
-本仓库是 LapStyle 的 PyTorch 重构版本，包含 Paddle 权重转换、跨框架验证、
-`circuit` 三阶段训练和公开权重。权重从 Release 下载，COCO 数据从官方渠道
-下载。详细命令见上方英文说明和 `docs/` 目录。
