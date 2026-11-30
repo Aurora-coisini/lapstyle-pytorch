@@ -24,18 +24,10 @@ json/
 ├── starrynew_check.json
 ├── stars_check.json
 └── training_summary.json
-
-logs/
-├── paddle_stars/
-└── pytorch_circuit/
-
-reports/
-├── stage0.md
-├── stage1.md
-├── stage2.md
-├── stage3.md
-└── stage4.md
 ```
 
 Some raw JSON files retain paths from the original server environment. They
 are included as provenance, not as required local paths.
+
+Full raw logs and internal stage reports are retained in the private local
+archive and are intentionally excluded from the public repository.

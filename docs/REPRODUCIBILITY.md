@@ -49,4 +49,5 @@ Elapsed time: 8,081 seconds
 ```
 
 The final weight packages and selected training curves are included in the
-release process. Full raw logs are stored under `validation/logs/`.
+release process. Full raw logs and internal stage reports are retained in the
+private local archive and are intentionally excluded from the public repository.

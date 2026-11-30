@@ -14,7 +14,10 @@ CUDA 12.8 PyTorch wheels
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-cu128.txt
+pip install torch==2.8.0+cu128 torchvision==0.23.0+cu128 \
+  --index-url https://download.pytorch.org/whl/cu128
+pip install numpy==2.3.2 opencv-python-headless==4.10.0.84 \
+  Pillow==11.3.0 PyYAML==6.0.2
 ```
 
 ## Portable Installation

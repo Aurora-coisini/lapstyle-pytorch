@@ -1,5 +1,0 @@
-STARS_TRAINING_COMPLETE
-elapsed_seconds=8053
-draft_weight=weights/trained/stars/draft128/iter_30000_weight.pdparams
-revision256_weight=weights/trained/stars/revision256/iter_30000_weight.pdparams
-revision512_weight=weights/trained/stars/revision512/iter_30000_weight.pdparams
