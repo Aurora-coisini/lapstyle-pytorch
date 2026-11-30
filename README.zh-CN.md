@@ -15,78 +15,68 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-本仓库使用 PyTorch 复现 CVPR 2021 论文
+本仓库使用 PyTorch 重构 CVPR 2021 论文
 **[Drafting and Revision: Laplacian Pyramid Network for Fast High-Quality
 Artistic Style Transfer](https://openaccess.thecvf.com/content/CVPR2021/html/Lin_Drafting_and_Revision_Laplacian_Pyramid_Network_for_Fast_High-Quality_Artistic_CVPR_2021_paper.html)**。
-实现参考自
-[PaddlePaddle/PaddleGAN](https://github.com/PaddlePaddle/PaddleGAN)
-中提交 `7d4c61f893fe7a094ff852e2b5a7353edbf24585` 对应的 LapStyle 代码。
+参考实现来自
+[PaddlePaddle/PaddleGAN](https://github.com/PaddlePaddle/PaddleGAN)。
 
-<p align="center">
-  <img src="docs/assets/circuit_results.png" alt="LapStyle circuit 结果" width="900">
-</p>
+## 结果展示
 
-LapStyle 是一个前馈式、固定风格模型。一张完整权重只对应一种风格，生成过程
-按照拉普拉斯金字塔逐级进行：
+### 转换权重推理验证
 
-```text
-128 x 128 Draft -> 256 x 256 Revision -> 512 x 512 Revision
-```
+`starrynew` 使用 PaddleGAN 官方权重，`stars` 使用 PaddlePaddle 训练得到的
+权重。两者都先转换为 PyTorch，再执行推理验证。
 
-## 主要特点
+| `starrynew` | `stars` |
+|---|---|
+| [![starrynew 结果](docs/assets/starrynew_results.png)](docs/assets/starrynew_results.png) | [![stars 结果](docs/assets/stars_results.png)](docs/assets/stars_results.png) |
 
-- 使用 PyTorch 实现 Encoder、DecoderNet、RevisionNet、AdaIN、
-  拉普拉斯金字塔和 PatchGAN 判别器。
-- 提供 PaddlePaddle 到 PyTorch 的权重导出、参数映射、转换和校验工具。
-- `starrynew` 与 `stars` 转换后均达到 **86/86 个张量完全相等**。
-- 完成 8 组 Paddle/PyTorch 推理对比，最小 Gaussian SSIM 为
-  **0.99994147**。
-- `circuit` 在 PyTorch 中完成三阶段训练，每阶段 30,000 次迭代。
-- 最终权重通过 GitHub Release 发布，不写入 Git 历史。
+### PyTorch 原生训练
 
-## 模型与权重
+`circuit` 由本仓库的 PyTorch 训练代码完成训练和推理：
 
-| 风格 | PyTorch 权重来源 | Release 文件 |
+| `circuit` |
+|---|
+| [![circuit 结果](docs/assets/circuit_results.png)](docs/assets/circuit_results.png) |
+
+展示内容图来自 COCO `val2017`。
+
+## 模型
+
+| 风格 | PyTorch 权重 | 权重来源 |
 |---|---|---|
-| `starrynew` | PaddleGAN 权重转换 | `starrynew.pt` |
-| `stars` | Paddle 训练权重转换 | `stars.pt` |
-| `circuit` | PyTorch 原生训练 | `circuit-*.pt` |
+| `starrynew` | `starrynew.pt` | PaddleGAN 官方权重转换 |
+| `stars` | `stars.pt` | PaddlePaddle 训练权重转换 |
+| `circuit` | `circuit-*.pt` | PyTorch 原生训练 |
 
-全部权重位于
-[`v0.1.0` Release](https://github.com/Aurora-coisini/lapstyle-pytorch/releases/tag/v0.1.0)。
+所有权重从
+[`v0.1.0` Release](https://github.com/Aurora-coisini/lapstyle-pytorch/releases/tag/v0.1.0)
+下载。
 
-## 安装
+## 环境依赖
+
+所需依赖：`torch`、`torchvision`、`numpy`、`opencv-python-headless`、
+`Pillow` 和 `PyYAML`。
 
 ```bash
-git clone https://github.com/Aurora-coisini/lapstyle-pytorch.git
-cd lapstyle-pytorch
-
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-已验证的 CUDA 环境使用 PyTorch `2.8.0+cu128`、torchvision
-`0.23.0+cu128`、OpenCV `4.10.0`，测试显卡为 RTX 4090。详细安装方式见
-[`docs/INSTALLATION.md`](docs/INSTALLATION.md)。
+测试环境为 PyTorch `2.8.0+cu128`、torchvision `0.23.0+cu128` 和
+RTX 4090。详细环境记录见
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)。
 
 ## 下载权重
 
-从 Release 下载：
-
-```text
-lapstyle-pytorch-weights-v0.1.0.tar.gz
-SHA256SUMS.release.txt
-```
-
-在仓库根目录解压：
+从 Release 下载 `lapstyle-pytorch-weights-v0.1.0.tar.gz`，在仓库根目录解压：
 
 ```bash
 tar -xzf lapstyle-pytorch-weights-v0.1.0.tar.gz
 cp -R lapstyle-pytorch-weights-v0.1.0/weights/. weights/
 ```
 
-期望目录结构：
+期望目录：
 
 ```text
 weights/
@@ -101,12 +91,6 @@ weights/
         └── revision512/iter_30000_weight.pt
 ```
 
-校验：
-
-```bash
-shasum -a 256 -c weights/SHA256SUMS
-```
-
 ## 推理
 
 ```bash
@@ -119,36 +103,21 @@ python infer/infer.py \
   --device cuda
 ```
 
-也可以运行全部示例：
+也可以运行示例脚本：
 
 ```bash
 bash scripts/infer_circuit.sh
 ```
 
-每个输出目录包含：
+每个输出目录包含 `content.png`、`style.png` 和 `stylized.png`。
 
-```text
-content.png
-style.png
-stylized.png
-```
+## 训练
 
-## 三阶段训练
-
-将 COCO 数据放置为：
-
-```text
-data/coco/train2017/
-```
-
-COCO 数据集不随仓库分发，请从
-<https://cocodataset.org/#download> 下载。
+将 COCO 数据放在 `data/coco/train2017/`，然后执行：
 
 ```bash
 bash scripts/train_circuit.sh
 ```
-
-训练阶段：
 
 | 阶段 | 分辨率 | 迭代次数 |
 |---|---:|---:|
@@ -156,7 +125,8 @@ bash scripts/train_circuit.sh
 | Revision256 | 256 | 30,000 |
 | Revision512 | 512 | 30,000 |
 
-参考实验在单张 RTX 4090 上耗时 8,081 秒。
+参考实验在单张 RTX 4090 上耗时 8,081 秒。详细说明见
+[`docs/TRAINING.md`](docs/TRAINING.md)。
 
 ## Paddle 权重转换
 
@@ -167,25 +137,9 @@ PYTHON=/path/to/torch/python \
 bash scripts/convert_weights.sh
 ```
 
-转换过程不会改变学习到的数值，只重新映射参数名、BatchNorm 缓冲区和框架
-元数据。详细说明见：
-
-- [`docs/WEIGHT_CONVERSION.md`](docs/WEIGHT_CONVERSION.md)
-- [`docs/PARAMETER_MAPPING.md`](docs/PARAMETER_MAPPING.md)
-
-## 验证结果
-
-| 检查项 | 结果 |
-|---|---|
-| 网络结构对齐 | 5/5 网络组通过 |
-| 权重转换 | `starrynew`、`stars` 均为 86/86 张量相等 |
-| 跨框架推理 | 8/8 组通过 |
-| 最小 SSIM | `0.99994147` |
-| 最大 MAE | `0.0221` 个 uint8 灰度级 |
-| `circuit` 训练 | 3 × 30,000 次迭代 |
-| `circuit` 输出检查 | 4/4 通过 |
-
-机器可读指标位于 [`validation/`](validation/README.md)。
+转换过程保持学习数值不变，只重映射参数名和 BatchNorm 缓冲区。详见
+[`docs/WEIGHT_CONVERSION.md`](docs/WEIGHT_CONVERSION.md) 和
+[`docs/PARAMETER_MAPPING.md`](docs/PARAMETER_MAPPING.md)。
 
 ## 训练曲线
 
@@ -202,17 +156,16 @@ lapstyle-pytorch/
 ├── train/              数据集、训练循环和配置
 ├── infer/              独立推理入口
 ├── weight_convert/     Paddle -> PyTorch 权重转换
-├── scripts/            推理、训练、转换脚本
-├── examples/           示例内容图、风格图和输出
-├── docs/               架构和使用文档
-├── validation/         验证指标和证据
-├── weights/            权重说明和 SHA-256
+├── scripts/            精简后的运行脚本
+├── examples/           内容图、风格图和输出示例
+├── docs/               使用和技术说明
+├── validation/         简洁验证指标
+├── weights/            权重说明和哈希记录
 └── data/               COCO 数据说明
 ```
 
-## 详细文档
+## 文档
 
-- [网络架构](docs/ARCHITECTURE.md)
 - [安装](docs/INSTALLATION.md)
 - [推理](docs/INFERENCE.md)
 - [训练](docs/TRAINING.md)
@@ -221,19 +174,7 @@ lapstyle-pytorch/
 - [复现实验](docs/REPRODUCIBILITY.md)
 - [模型卡](docs/MODEL_CARD.md)
 
-## 限制与后续工作
-
-- 当前模型遵循固定风格设计，一种权重只对应一种风格。
-- `v0.1.0` 聚焦原始 128 -> 256 -> 512 金字塔流程。
-- 原生 768 Revision 扩展和 CNN/Transformer 架构研究属于后续工作，
-  不包含在 `v0.1.0` 权重中。
-- PaddlePaddle 与 PyTorch 输出高度接近，但受底层算子和浮点顺序影响，
-  不保证逐像素完全一致。
-- 当前仓库未提供 Docker 环境和 COCO 自动下载脚本。
-
-## 引用与来源
-
-如果使用本仓库，请引用：
+## 引用与许可证
 
 ```bibtex
 @inproceedings{lin2021drafting,
@@ -244,11 +185,5 @@ lapstyle-pytorch/
 }
 ```
 
-原始实现来自
-[PaddlePaddle/PaddleGAN](https://github.com/PaddlePaddle/PaddleGAN)，
-采用 Apache-2.0 许可。转换后的 `starrynew`、`stars` 保留 Paddle 源权重
-的学习数值；`circuit` 模型由本仓库的 PyTorch 训练代码生成。
-
-## 许可证
-
-Apache License 2.0，详见 [`LICENSE`](LICENSE)。
+本项目基于 PaddleGAN 的 LapStyle 实现，采用 Apache-2.0 许可。详见
+[`LICENSE`](LICENSE)。

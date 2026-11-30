@@ -1,32 +1,25 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHON="${PYTHON:-python3}"
-DEVICE="${DEVICE:-cuda}"
-STYLE_WEIGHTS="${STYLE_WEIGHTS:-$ROOT/weights/trained/circuit/revision512/iter_30000_weight.pt}"
-STYLE_IMAGE="${STYLE_IMAGE:-$ROOT/examples/style/circuit.jpg}"
-VGG_WEIGHTS="${VGG_WEIGHTS:-$ROOT/weights/converted/vgg_normalised.pt}"
-OUTPUT_ROOT="${OUTPUT_ROOT:-$ROOT/outputs/circuit}"
+lapstyle_path="$(cd "$(dirname "$0")/.." && pwd)"
+python_path="${PYTHON:-python3}"
+device="${DEVICE:-cuda}"
+model_path="${STYLE_WEIGHTS:-$lapstyle_path/weights/trained/circuit/revision512/iter_30000_weight.pt}"
+style_path="${STYLE_IMAGE:-$lapstyle_path/examples/style/circuit.jpg}"
+vgg_path="${VGG_WEIGHTS:-$lapstyle_path/weights/converted/vgg_normalised.pt}"
+output_path="${OUTPUT_ROOT:-$lapstyle_path/outputs/circuit}"
 
-if [[ ! -f "$STYLE_WEIGHTS" ]]; then
-  echo "Missing model weights: $STYLE_WEIGHTS" >&2
-  echo "Download and arrange the release assets as described in weights/README.md" >&2
-  exit 1
-fi
+for path in "$model_path" "$vgg_path"; do
+  [[ -f "$path" ]] || { echo "Missing weight file: $path" >&2; exit 1; }
+done
 
-if [[ ! -f "$VGG_WEIGHTS" ]]; then
-  echo "Missing VGG weights: $VGG_WEIGHTS" >&2
-  exit 1
-fi
-
-for content in "$ROOT"/examples/content/*; do
+for content in "$lapstyle_path"/examples/content/*; do
   name="$(basename "${content%.*}")"
-  "$PYTHON" "$ROOT/infer/infer.py" \
+  "$python_path" "$lapstyle_path/infer/infer.py" \
     --content "$content" \
-    --style "$STYLE_IMAGE" \
-    --weights "$STYLE_WEIGHTS" \
-    --vgg-weights "$VGG_WEIGHTS" \
-    --output "$OUTPUT_ROOT/$name" \
-    --device "$DEVICE"
+    --style "$style_path" \
+    --weights "$model_path" \
+    --vgg-weights "$vgg_path" \
+    --output "$output_path/$name" \
+    --device "$device"
 done
