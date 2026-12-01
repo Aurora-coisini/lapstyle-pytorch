@@ -1,6 +1,6 @@
 # Parameter Mapping
 
-The converter keeps learned numerical values unchanged while remapping names
+The converter keeps learned numerical values unchanged while mapping names
 and framework-specific buffers.
 
 ## Network Groups
@@ -41,12 +41,5 @@ five encoder blocks:
 Paddle VGG contains six trailing tensors that are not part of the LapStyle
 encoder. They are explicitly recorded and ignored rather than silently lost.
 
-## Exactness Check
-
-Both converted model packages passed:
-
-```text
-checked_tensor_count = 86
-exact_tensor_equality = true
-passed = true
-```
+`check_mapping.py` verifies every converted model tensor against the source
+Paddle array.

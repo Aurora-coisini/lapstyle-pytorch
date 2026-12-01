@@ -1,8 +1,7 @@
-"""PyTorch LapStyle networks aligned with PaddleGAN commit 7d4c61f."""
+"""PyTorch LapStyle networks aligned with PaddleGAN."""
 
 from typing import Mapping, Optional
 
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 

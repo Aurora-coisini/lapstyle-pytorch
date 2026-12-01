@@ -3,8 +3,7 @@ set -euo pipefail
 
 lapstyle_path="$(cd "$(dirname "$0")/.." && pwd)"
 paddle_path="${PADDLE_ROOT:-$lapstyle_path/../LapStyle}"
-paddle_python="${PADDLE_PYTHON:-python3}"
-torch_python="${PYTHON:-python3}"
+python_path="${PYTHON:-python3}"
 work_path="${WORK_DIR:-$lapstyle_path/conversion}"
 
 mkdir -p "$work_path" "$lapstyle_path/weights/converted"
@@ -22,20 +21,20 @@ convert_one() {
   local convert_report="$work_path/${name}_conversion.json"
   local check_report="$work_path/${name}_check.json"
 
-  "$paddle_python" "$lapstyle_path/weight_convert/export_paddle.py" \
+  "$python_path" "$lapstyle_path/weight_convert/export_paddle.py" \
     --weights "$source" \
     --output "$arrays" \
     --metadata "$metadata" \
     --kind "$kind"
 
-  "$torch_python" "$lapstyle_path/weight_convert/convert_to_torch.py" \
+  "$python_path" "$lapstyle_path/weight_convert/convert_to_torch.py" \
     --arrays "$arrays" \
     --metadata "$metadata" \
     --output "$output" \
     --report "$convert_report" \
     --kind "$kind"
 
-  "$torch_python" "$lapstyle_path/weight_convert/check_mapping.py" \
+  "$python_path" "$lapstyle_path/weight_convert/check_mapping.py" \
     --arrays "$arrays" \
     --converted "$output" \
     --report "$check_report" \

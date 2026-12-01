@@ -12,31 +12,25 @@ Data disk: 50 GB
 ## Reference Software
 
 ```text
-PaddlePaddle environment:
-  Python 3.10.22
-  PaddlePaddle 2.6.2
-  OpenCV 4.10.0
-
-PyTorch environment:
-  Python 3.12.3
-  PyTorch 2.8.0+cu128
-  torchvision 0.23.0+cu128
-  OpenCV 4.10.0
+Python 3.12.3
+PyTorch 2.8.0+cu128
+torchvision 0.23.0+cu128
+PaddlePaddle 3.3.1 GPU
+NumPy 2.3.2
+OpenCV 4.10.0
 ```
 
 ## Weight Conversion
 
-`starrynew` and `stars` each passed 86/86 tensor equality checks.
+Single-environment conversion passed with PaddlePaddle and PyTorch in one
+Python environment. VGG, `starrynew`, and `stars` all passed exact tensor
+checks, and the regenerated PyTorch tensors matched the existing released
+weights.
 
 ## Cross-Framework Inference
 
-Eight comparisons were performed:
-
-- 2 styles;
-- 4 content images per style;
-- same output dimensions;
-- Gaussian SSIM >= 0.99994;
-- MAE <= 0.0221 uint8 levels.
+Eight comparisons passed with identical output dimensions. Minimum Gaussian
+SSIM was `0.99994`; maximum MAE was `0.0221` uint8 levels.
 
 ## Native PyTorch Training
 
@@ -47,7 +41,3 @@ Revision512: 30,000 iterations
 
 Elapsed time: 8,081 seconds
 ```
-
-The final weight packages and selected training curves are included in the
-release process. Full raw logs and internal stage reports are retained in the
-private local archive and are intentionally excluded from the public repository.

@@ -141,12 +141,11 @@ The reference run took 8,081 seconds on one RTX 4090. See
 
 ```bash
 PADDLE_ROOT=/path/to/LapStyle \
-PADDLE_PYTHON=/path/to/paddle/python \
-PYTHON=/path/to/torch/python \
+PYTHON=/path/to/python \
 bash scripts/convert_weights.sh
 ```
 
-The converter preserves numerical values while remapping parameter names and
+The converter preserves numerical values while mapping parameter names and
 BatchNorm buffers. See
 [`docs/WEIGHT_CONVERSION.md`](docs/WEIGHT_CONVERSION.md) and
 [`docs/PARAMETER_MAPPING.md`](docs/PARAMETER_MAPPING.md).
@@ -169,20 +168,17 @@ lapstyle-pytorch/
 ├── scripts/            Minimal runnable scripts
 ├── examples/           Content, styles, and generated examples
 ├── docs/               Usage and technical notes
-├── validation/         Compact validation metrics
-├── weights/            Weight download instructions and hashes
+├── weights/            Weight download instructions
 └── data/               COCO data instructions
 ```
 
 ## Documentation
 
-- [Installation](docs/INSTALLATION.md)
 - [Inference](docs/INFERENCE.md)
 - [Training](docs/TRAINING.md)
 - [Weight conversion](docs/WEIGHT_CONVERSION.md)
 - [Parameter mapping](docs/PARAMETER_MAPPING.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md)
-- [Model card](docs/MODEL_CARD.md)
 - [Architecture notes](docs/ARCHITECTURE.md)
 
 ## Citation and License

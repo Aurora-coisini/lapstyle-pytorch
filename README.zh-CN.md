@@ -132,12 +132,11 @@ bash scripts/train_circuit.sh
 
 ```bash
 PADDLE_ROOT=/path/to/LapStyle \
-PADDLE_PYTHON=/path/to/paddle/python \
-PYTHON=/path/to/torch/python \
+PYTHON=/path/to/python \
 bash scripts/convert_weights.sh
 ```
 
-转换过程保持学习数值不变，只重映射参数名和 BatchNorm 缓冲区。详见
+转换过程保持学习数值不变，只映射参数名和 BatchNorm 缓冲区。详见
 [`docs/WEIGHT_CONVERSION.md`](docs/WEIGHT_CONVERSION.md) 和
 [`docs/PARAMETER_MAPPING.md`](docs/PARAMETER_MAPPING.md)。
 
@@ -159,20 +158,18 @@ lapstyle-pytorch/
 ├── scripts/            精简后的运行脚本
 ├── examples/           内容图、风格图和输出示例
 ├── docs/               使用和技术说明
-├── validation/         简洁验证指标
-├── weights/            权重说明和哈希记录
+├── weights/            权重下载说明
 └── data/               COCO 数据说明
 ```
 
 ## 文档
 
-- [安装](docs/INSTALLATION.md)
 - [推理](docs/INFERENCE.md)
 - [训练](docs/TRAINING.md)
 - [权重转换](docs/WEIGHT_CONVERSION.md)
 - [参数映射](docs/PARAMETER_MAPPING.md)
 - [复现实验](docs/REPRODUCIBILITY.md)
-- [模型卡](docs/MODEL_CARD.md)
+- [网络架构](docs/ARCHITECTURE.md)
 
 ## 引用与许可证
 

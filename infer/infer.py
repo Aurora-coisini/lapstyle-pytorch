@@ -1,4 +1,4 @@
-"""Official-compatible PyTorch inference for converted LapStyle weights."""
+"""PyTorch inference for converted LapStyle weights."""
 
 import argparse
 import os
@@ -15,7 +15,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from network import DecoderNet, Encoder, RevisionNet, fold_laplace_pyramid, make_laplace_pyramid
+from network import (  # noqa: E402
+    DecoderNet,
+    Encoder,
+    RevisionNet,
+    fold_laplace_pyramid,
+    make_laplace_pyramid,
+)
 
 
 def configure_runtime(device):
