@@ -2,6 +2,7 @@
 
 from typing import Mapping, Optional
 
+import torch  # noqa: F401 - keep the module-level torch attribute public
 import torch.nn as nn
 import torch.nn.functional as F
 

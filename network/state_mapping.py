@@ -9,6 +9,12 @@ def map_paddle_key(key):
     return key
 
 
+def canonical_torch_key(key):
+    if key.endswith(".num_batches_tracked"):
+        return None
+    return key
+
+
 def map_vgg_key(key):
     index_text, suffix = key.split(".", 1)
     index = int(index_text)
